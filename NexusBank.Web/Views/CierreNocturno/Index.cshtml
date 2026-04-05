@@ -1,0 +1,27 @@
+﻿@{
+    // Esto es código C# (Razor) que se ejecuta en el servidor antes de enviar el HTML
+    ViewData["Title"] = "Cierre Nocturno";
+}
+
+<div class="container mt-5">
+    <h2>Procesar Lote de Transacciones (Cierre Nocturno)</h2>
+    <hr />
+
+    <form method="post" action="/CierreNocturno/Ejecutar">
+
+        <div class="mb-3">
+            <label for="montos" class="form-label">Montos (separados por coma):</label>
+            <input type="text" class="form-control" id="montos" name="montosTexto" placeholder="Ej: 1000, 500, 250.50" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="moneda" class="form-label">Moneda:</label>
+            <select class="form-select" id="moneda" name="moneda" required>
+                <option value="USD">USD - Dólares</option>
+                <option value="EUR">EUR - Euros</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Ejecutar Cierre</button>
+    </form>
+</div>
